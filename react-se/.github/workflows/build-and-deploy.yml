@@ -24,18 +24,21 @@ jobs:
 
       - name: Install NPM packages
         run: npm i
+        working-directory: ./react-se
 
       - name: Build project
         run: npm run build
+          working-directory: ./react-se
 
       - name: Run tests
         run: npm run test
+          working-directory: ./react-se
 
       - name: Upload production-ready build files
         uses: actions/upload-artifact@v4
         with:
           name: production-files
-          path: ./build
+          path: ./react-se/build
 
   deploy:
     name: Deploy
@@ -48,10 +51,10 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: production-files
-          path: ./build
+          path: ./react-se/build
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./react-se/build
